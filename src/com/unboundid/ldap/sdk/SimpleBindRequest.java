@@ -489,6 +489,17 @@ public final class SimpleBindRequest
       try
       {
         pwBytes = passwordProvider.getPasswordBytes();
+        if ((pwBytes == null) || (pwBytes.length == 0))
+        {
+          if (bindDN.getValue().length > 0)
+          {
+            final LDAPException le = new LDAPException(ResultCode.LOCAL_ERROR,
+                 ERR_SIMPLE_BIND_PASSWORD_PROVIDER_NO_PW.get(
+                      passwordProvider.getClass().getName()));
+            Debug.debugCodingError(le);
+            throw le;
+          }
+        }
       }
       catch (final LDAPException le)
       {

@@ -1504,4 +1504,108 @@ public class SimpleBindRequestTestCase
     conn.getConnectionOptions().setBindWithDNRequiresPassword(true);
     conn.close();
   }
+
+
+
+  /**
+   * Tests to ensure that the bind request can use a password provider with a
+   * valid password.
+   *
+   * @throws  Exception  If an unexpected problem occurs.
+   */
+  @Test()
+  public void testPasswordProviderWithValidPassword()
+         throws Exception
+  {
+    final InMemoryDirectoryServer ds = getTestDS(true, true);
+
+    try (LDAPConnection conn = ds.getConnection())
+    {
+      final TestPasswordProvider passwordProvider =
+           new TestPasswordProvider("password");
+      final SimpleBindRequest bindRequest =
+           new SimpleBindRequest("uid=test.user,ou=People,dc=example,dc=com",
+                passwordProvider);
+
+      assertResultCodeEquals(conn, bindRequest, ResultCode.SUCCESS);
+    }
+  }
+
+
+
+  /**
+   * Tests to ensure that the bind request can use a password provider with an
+   * incorrect password.
+   *
+   * @throws  Exception  If an unexpected problem occurs.
+   */
+  @Test()
+  public void testPasswordProviderWithIncorrectPassword()
+         throws Exception
+  {
+    final InMemoryDirectoryServer ds = getTestDS(true, true);
+
+    try (LDAPConnection conn = ds.getConnection())
+    {
+      final TestPasswordProvider passwordProvider =
+           new TestPasswordProvider("wrong-password");
+      final SimpleBindRequest bindRequest =
+           new SimpleBindRequest("uid=test.user,ou=People,dc=example,dc=com",
+                passwordProvider);
+
+      assertResultCodeEquals(conn, bindRequest, ResultCode.INVALID_CREDENTIALS);
+    }
+  }
+
+
+
+  /**
+   * Tests to ensure that the bind request can use a password provider with a
+   * {@code null} password.
+   *
+   * @throws  Exception  If an unexpected problem occurs.
+   */
+  @Test()
+  public void testPasswordProviderWithNullPassword()
+         throws Exception
+  {
+    final InMemoryDirectoryServer ds = getTestDS(true, true);
+
+    try (LDAPConnection conn = ds.getConnection())
+    {
+      final TestPasswordProvider passwordProvider =
+           new TestPasswordProvider(null);
+      final SimpleBindRequest bindRequest =
+           new SimpleBindRequest("uid=test.user,ou=People,dc=example,dc=com",
+                passwordProvider);
+
+      assertResultCodeEquals(conn, bindRequest, ResultCode.LOCAL_ERROR);
+    }
+  }
+
+
+
+  /**
+   * Tests to ensure that the bind request can use a password provider with an
+   * empty password.
+   *
+   * @throws  Exception  If an unexpected problem occurs.
+   */
+  @Test()
+  public void testPasswordProviderWithEmptyPassword()
+         throws Exception
+  {
+    final InMemoryDirectoryServer ds = getTestDS(true, true);
+
+    try (LDAPConnection conn = ds.getConnection())
+    {
+      final TestPasswordProvider passwordProvider =
+           new TestPasswordProvider("");
+      final SimpleBindRequest bindRequest =
+           new SimpleBindRequest("uid=test.user,ou=People,dc=example,dc=com",
+                passwordProvider);
+
+      assertResultCodeEquals(conn, bindRequest, ResultCode.LOCAL_ERROR);
+    }
+  }
 }

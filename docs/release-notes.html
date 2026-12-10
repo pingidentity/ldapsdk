@@ -6,6 +6,35 @@ ${TARGET="offline"}                <br>
 
               <h2>Release Notes</h2>
 
+              <h3>Version 7.0.8</h3>
+
+              <p>
+                The following changes were made between the 7.0.7 and 7.0.8 releases:
+              </p>
+
+              <ul>
+                <li>
+                  Added a mechanism for guarding against the possibility that a custom password
+                  provider could return a null or empty password, potentially bypassing the
+                  restriction that the LDAP SDK otherwise imposes around the use of an empty
+                  password with a non-empty bind DN.  The ReadFromFilePasswordProvider, which is
+                  the only implementation of this API included with the LDAP SDK, already required
+                  non-empty passwords, so this could have only affected third-party password
+                  provider implementations.  Further, because password providers are primarily
+                  intended for use with application accounts and not in conjunction with
+                  authentication attempts containing user-supplied data, it's very unlikely that
+                  this could have resulted in any practical security risk.  Nevertheless, the LDAP
+                  SDK will now provide an additional layer of protection against it.  This issue
+                  was identified by a team consisting of Hongwei Li, Junmin Zhu, Zhun Wang,
+                  Jiacheng Zhong, Han Dai, Suyue Guo, Songyang Peng, and Ziyue Pan.
+                  <br><br>
+                </li>
+              </ul>
+
+              <p></p>
+
+
+
               <h3>Version 7.0.7</h3>
 
               <p>

@@ -173,12 +173,46 @@ public final class ReadFromFilePasswordProviderTestCase
   /**
    * Tests the ability to perform a simple bind using the read from file
    * password provider, in which the password provider is configured to retrieve
+   * the password from a file that contains the wrong password.
+   *
+   * @throws  Exception  If an unexpected problem occurs.
+   */
+  @Test()
+  public void testSimpleBindFailedWrongPassword()
+         throws Exception
+  {
+    final File f = createTempFile("wrong-password");
+
+    final ReadFromFilePasswordProvider passwordProvider =
+         new ReadFromFilePasswordProvider(f);
+
+    final InMemoryDirectoryServer ds = getTestDS();
+    final LDAPConnection conn = ds.getConnection();
+
+    final SimpleBindRequest bindRequest =
+         new SimpleBindRequest(new DN("cn=Directory Manager"),
+              passwordProvider);
+
+    assertNull(bindRequest.getPassword());
+
+    assertNotNull(bindRequest.getPasswordProvider());
+
+    assertResultCodeEquals(conn, bindRequest, ResultCode.INVALID_CREDENTIALS);
+
+    conn.close();
+  }
+
+
+
+  /**
+   * Tests the ability to perform a simple bind using the read from file
+   * password provider, in which the password provider is configured to retrieve
    * the password from a file that does not exist.
    *
    * @throws  Exception  If an unexpected problem occurs.
    */
   @Test()
-  public void testSimpleBindFailed()
+  public void testSimpleBindFailedMissingFile()
          throws Exception
   {
     final File f = createTempFile();
