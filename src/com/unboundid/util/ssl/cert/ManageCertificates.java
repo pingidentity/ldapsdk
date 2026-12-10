@@ -1019,7 +1019,7 @@ public final class ManageCertificates
     final StringArgument exportKeyEncryptionPassword = new StringArgument(null,
          "encryption-password", false, 1,
          INFO_MANAGE_CERTS_PLACEHOLDER_PASSWORD.get(),
-         INFO_MANAGE_CERTS_SC_EXPIRT_KEY_ARG_ENC_PW_DESC.get());
+         INFO_MANAGE_CERTS_SC_EXPORT_KEY_ARG_ENC_PW_DESC.get());
     exportKeyEncryptionPassword.addLongIdentifier("encryptionPassword", true);
     exportKeyParser.addArgument(exportKeyEncryptionPassword);
 

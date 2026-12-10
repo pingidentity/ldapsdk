@@ -800,7 +800,7 @@ public final class LDAPModify
 
     accessLogField = new StringArgument(null, "accessLogField", false, 0,
          INFO_LDAPMODIFY_ARG_PLACEHOLDER_NAME_VALUE.get(),
-         INFO_LDAMODIFY_ARG_DESCRIPTION_ACCESS_LOG_FIELD.get());
+         INFO_LDAPMODIFY_ARG_DESCRIPTION_ACCESS_LOG_FIELD.get());
     accessLogField.addLongIdentifier("access-log-field", true);
     accessLogField.setArgumentGroupName(
          INFO_LDAPSEARCH_ARG_GROUP_CONTROLS.get());

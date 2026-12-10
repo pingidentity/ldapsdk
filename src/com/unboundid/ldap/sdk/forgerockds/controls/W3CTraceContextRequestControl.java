@@ -228,7 +228,7 @@ public final class W3CTraceContextRequestControl
     if (value == null)
     {
       throw new LDAPException(ResultCode.DECODING_ERROR,
-           ERR_WC3_TRACE_CONTEXT_REQUST_NO_VALUE.get());
+           ERR_WC3_TRACE_CONTEXT_REQUEST_NO_VALUE.get());
     }
 
 
@@ -254,7 +254,7 @@ public final class W3CTraceContextRequestControl
       Debug.debugException(e);
 
       throw new LDAPException(ResultCode.DECODING_ERROR,
-           ERR_WC3_TRACE_CONTEXT_REQUST_CANNOT_DECODE.get(
+           ERR_WC3_TRACE_CONTEXT_REQUEST_CANNOT_DECODE.get(
                 StaticUtils.getExceptionMessage(e)),
            e);
     }

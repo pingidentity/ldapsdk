@@ -1453,7 +1453,7 @@ public final class MatchingEntryCountRequestControl
       if (! unrecognizedFields.isEmpty())
       {
         throw new LDAPException(ResultCode.DECODING_ERROR,
-             ERR_MATCHING_ENTRY_COUNT_RESPONSE_JSON_UNRECOGNIZED_FIELD.get(
+             ERR_MATCHING_ENTRY_COUNT_REQUEST_JSON_UNRECOGNIZED_FIELD.get(
                   controlObject.toSingleLineString(),
                   unrecognizedFields.get(0)));
       }
